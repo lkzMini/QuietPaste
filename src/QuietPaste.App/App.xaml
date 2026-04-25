@@ -1,0 +1,19 @@
+<Application
+    x:Class="QuietPaste.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:converters="using:QuietPaste.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <controls:XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:BoolToSymbolConverter x:Key="BoolToSymbolConverter" />
+            <converters:BoolToBrushConverter x:Key="BoolToBrushConverter" />
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converters:StringListToTextConverter x:Key="StringListToTextConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

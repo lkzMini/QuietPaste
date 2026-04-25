@@ -1,0 +1,12 @@
+<Page
+    x:Class="QuietPaste.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Padding="28" Spacing="8">
+        <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="QuietPaste settings will live here after the MVP behavior is stable." />
+    </StackPanel>
+</Page>
