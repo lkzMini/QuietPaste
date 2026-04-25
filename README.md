@@ -1,123 +1,144 @@
 # QuietPaste
 
-QuietPaste is a small local-first clipboard history helper for Windows.
+QuietPaste is a lightweight local-first clipboard history helper for Windows.
 
-It is intentionally narrow in scope: copy text, keep a lightweight history, search it quickly, and organize it with simple rule-based tags.
+The goal is simple: keep useful copied text available, searchable, and lightly organized without turning the app into a heavy clipboard manager.
 
-## Early MVP status
+QuietPaste is currently an early MVP. It is usable for basic testing, but still experimental.
 
-QuietPaste is an **early MVP**. It is useful today, but it is not production-grade software yet.
+## Current status
 
-The current goal is stability, clarity, and predictability in a public repo, not feature breadth.
+QuietPaste is an early public MVP focused on:
 
-## Current features
+- clipboard history
+- simple search
+- predictable tags
+- local saved state
+- minimal UI
+- local-first behavior
 
-- Monitors clipboard **text** changes
-- Saves clipboard history locally on the same PC
-- Prevents obvious duplicate spam for repeated copies of the same text
-- Search across:
-  - copied content
-  - tags
-  - content type aliases
-- Simple filters:
-  - All
-  - Links
-  - Text
-  - Code
-  - Paths
-  - Favorites
-- Pin favorite items
-- Delete a single item or clear the full history
-- Conservative automatic tagging for:
-  - links
-  - email addresses
-  - phone numbers
-  - Windows paths
-  - code-like snippets
-  - long text
-- Domain-based tags for common sites such as:
-  - YouTube
-  - GitHub
-  - Discord
-  - Reddit
-  - X / Twitter
-  - MercadoLibre
-  - Google Docs
-  - Notion
-- Minimal local settings:
-  - history limit
-  - clear history on exit
-- Editable tags for the selected history item
+It is not intended to be a full productivity suite or a complex clipboard automation tool.
+
+## Features
+
+- Capture copied text
+- Ignore empty or whitespace-only clipboard entries
+- Avoid obvious duplicate spam
+- Move repeated copied text back to the top
+- Preserve pinned/manual metadata where possible
+- Search copied content
+- Search by tags
+- Edit tags manually
+- Normalize tags into a predictable format
+- Local history persistence
+- Safer startup handling for saved state
+- Basic layout protection for narrow windows
+
+## Download
+
+Go to the latest GitHub Release and download the Windows `.zip` build.
+
+Example:
+
+`QuietPaste-v0.1.0-win-x64.zip`
+
+Then:
+
+1. Extract the `.zip`
+2. Run `QuietPaste.App.exe`
+
+This is an unsigned early build, so Windows SmartScreen may show a warning.
+
+If that happens, choose:
+
+`More info → Run anyway`
+
+## Build from source
+
+Requirements:
+
+- Windows
+- .NET 8 SDK
+- Visual Studio 2022 or compatible Windows/.NET development tools
+
+Clone the repo:
+
+`git clone https://github.com/lkzMini/QuietPaste.git`
+
+Enter the project folder:
+
+`cd QuietPaste`
+
+Build the solution:
+
+`dotnet build .\QuietPaste.sln -c Release`
+
+If the solution name is different, check available solution files with:
+
+`dir *.sln`
+
+## Creating a local zip build
+
+If the included release script is available, run:
+
+`.\scripts\build-release.ps1 -CreateZip`
+
+The script should publish the app under:
+
+`artifacts\publish\win-x64\`
+
+and create a `.zip` artifact under:
+
+`artifacts\`
+
+If the script is not available or fails, you can manually build and zip the Release output folder after confirming the app runs correctly.
+
+## Manual QA checklist
+
+Before publishing a release, test:
+
+1. Open the app
+2. Copy normal text
+3. Confirm the item appears
+4. Copy the same text repeatedly
+5. Confirm duplicate behavior is sane
+6. Search by copied text
+7. Select an item
+8. Edit tags
+9. Delete an item
+10. Restart the app and confirm history loads
+11. Resize the window and confirm the UI does not visually break
 
 ## Known limitations
 
-- Text clipboard only
-- No tray integration
-- No image clipboard support
-- No cloud sync
-- No OCR
-- No export/import
-- No startup-with-Windows integration yet
-- No formal automated test suite yet
-- UI and packaging are still early-MVP quality
+- Early MVP
+- Windows-focused
+- Unsigned executable
+- No installer yet
+- No automated tests yet
+- Packaging is currently a simple `.zip`
+- The app may still change quickly between versions
+- The zip build may still depend on the correct Windows App SDK/runtime prerequisites on the target machine
 
-## Privacy / local data
+## Privacy
 
-QuietPaste is designed to be **local-only**.
+QuietPaste is designed as a local-first app.
 
-- No telemetry
-- No login
-- No online services
-- No cloud sync
+The current MVP focuses on local clipboard history and local saved state. It does not require an account, cloud sync, or an online service.
 
-Local app data is stored under:
+## Roadmap ideas
 
-- `%LOCALAPPDATA%\\QuietPaste\\history.json`
-- `%LOCALAPPDATA%\\QuietPaste\\settings.json`
+Possible future improvements:
 
-## Build and run locally
+- Better installer or MSIX packaging
+- More robust import/export
+- Optional clear-history controls
+- Better keyboard shortcuts
+- Improved pin/favorite workflows
+- More predictable filtering/sorting options
+- Automated tests
+- Better first-run experience
 
-### Requirements
+## License
 
-- Windows 10/11
-- Visual Studio 2022 with:
-  - .NET desktop development
-  - Windows App SDK / WinUI 3 support
-- .NET 8 SDK
-
-### Open in Visual Studio
-
-1. Open `QuietPaste.sln`
-2. Restore packages if prompted
-3. Set `QuietPaste.App` as the startup project
-4. Run with **x64**
-
-### CLI
-
-If your local environment is configured for WinUI 3 builds:
-
-```powershell
-dotnet restore .\QuietPaste.sln
-dotnet build .\src\QuietPaste.App\QuietPaste.App.csproj -c Debug -p:Platform=x64
-```
-
-### Release script
-
-A simple release helper is available at:
-
-```powershell
-.\scripts\build-release.ps1
-```
-
-It publishes to `artifacts\publish\win-x64\` and can optionally create a zip from the publish output.
-
-## Project direction
-
-QuietPaste is meant to stay:
-
-- lightweight
-- local-first
-- predictable
-- easy to maintain
-
-This repo is intentionally avoiding the complexity of a full advanced clipboard manager.
+This project is released under the MIT License.
